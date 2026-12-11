@@ -1,10 +1,13 @@
 # Ask, Verify, Teach: Deep RL
-Pair number:  
-- Partner 1: (name, student ID, AI tool) ·  
+- Pair number: 1
+- Partner 1: Leonard John T. Corpuz, Student ID: 2023-3411, AI Tool: Gemini
 - Partner 2: Bryle Jared R. Fantilanan, 2023-0044, Claude 
 
 ## Warm-up (each partner, before comparing)
-Partner 1: W1 … W2 … W3 
+Partner 1:
+- W1 - A reinforcement agent gets a juicy reward or a really bad punishment.
+- W2 - 0
+- W3 - Personally I would go through the middle and longer path. A 10% chance is still quite high to slip, I would rather take the safer route even though it would take longer.
 
 Partner 2: 
 - W1: A reinforcement learning agent gets either a reward or a penalty.
@@ -12,10 +15,36 @@ Partner 2:
 - W3: I would rather walk a longer path, since 10% is still a considerable amount.
 
 ## Station A (Partner 1)
-Explore: A1 … A2 … A3 …
-Verify: (each checkable AI answer, ✅/❌ and why)
+
+Explore:
+- A1 - The robot reached the trophy at Episode 8. It reached the trophy in 10 of the last 10 at Episode 33. The final route takes 16 steps.
+- A2 - Trajectory: S₀, A₀, R₁, S₁, A₁, R₂, S₂, A₂, R₃, S₃, A₃, R₄, S₄, A₄, R₅, S₅ | Total Reward: 16
+- A3 The γ where the agent switches is between 0.83 and 0.84. At γ = 0.8: G(snack) = 2.00 and G(feast) = 1.34 while at γ = 0.9: G(snack) = 2.00 and G(feast) = 3.87: 
+
+Verify: 
+
+- G₀ calculation term by term with a calculator
+    - Term 1 ($k=0$): $(0.9)^0 \times R_1 = 1 \times 0 = 0$ - ✅ Verified with a calculator
+    - Term 2 ($k=1$): $(0.9)^1 \times R_2 = 0.9 \times 1 = 0.9$ - ✅ Verified with a calculator
+    - Term 3 ($k=2$): $(0.9)^2 \times R_3 = 0.81 \times 5 = 4.05$ - ✅ Verified with a calculator
+    - Term 4 ($k=3$): $(0.9)^3 \times R_4 = 0.729 \times 0 = 0$ - ✅ Verified with a calculator
+    - Term 5 ($k=4$): $(0.9)^4 \times R_5 = 0.6561 \times 10 = 6.561$ - ✅ Verified with a calculator
+- γ analogy against slide 8
+  - Analogy: "as patience for delayed gratification, like choosing between eating a cookie now versus baking a whole batch later"
+  - ✅ since based on slide 8, as y grows, the G(feast) also grows (this is the $G_t$ at $k=0$).
+- Is the slide 5 robot’s behaviour consistent with what the AI said about trial and error?
+  - Yes ✅, because for each trial that the robot takes in slide 5, it kept on improving until came a time where in most of its trials, it takes the shortest route to reach the end. 
+
+(each checkable AI answer, ✅/❌ and why)
+
 Summary (3 bullets):
-Quiz question for Partner 2 (answer at the bottom of this file):
+
+- Deep Reinforcement Learning's goal is to have an agent interact with an environment to learn the most optimized behavior possible.
+- The Reinforcement Learning process is where an agent interacting with an environment in a sequential decision-making loop in which the interaction has four vital components: the state, the action, the reward, and the transition probabilities
+- The Markov Decision Process (MDP) is the mathematical framework for reinforcement learning where it assumes the Markov Property that says that the future state of a system depends only on the present state and action and not on its history or past states.
+
+Quiz question for Partner 2 (answer at the bottom of this file): Explain the Markov Property that MDP assumes.
+
 
 ## Station B (Partner 2)
 Explore:
@@ -47,8 +76,46 @@ Summary (3 bullets):
 Quiz question for Partner 1 (answer at the bottom of this file): On slide 13, what two models does a model-based agent have that a model-free agent does not?
 
 ## Station C (Partner 1)
-(same headings)
+Explore:
+- C1 - When the agent was on $s_8$ and tried right 100 times, 85 went as intended. When the agent was on $s_3$ and tried right 100 times, the average reward was -0.88. The average reward is negative because the agent bumped to the edge on the right 88 times, which rewards -88 points. By averagin of 100 tries $-88/100= -0.88$.
+- C2 - Right = 9.00, Up = 0.50 , Left = 0.50, Down = -0.57
+- C3
+  - Convergence run with γ = 0.9, slip 10%:
+    - V(s₁) = 6.96
+    - V(s₅) = 8.68
+    - V(s₈) = 9.78
+  - Convergence run with γ = 0.9, slip 10%, s₆ is a cliff:
+    -  V(s₃) = 4.67, Arrow: $\leftarrow$
 
+Verify: 
+
+- All four Q values against C2 numbers:
+
+| AI | C2 | ✅/❌ | Why |
+|---|---|---|---|
+| $Q(s_8, \text{Right}) = \mathbf{9.0}$ | Right = 9.00 | ✅ | Same as recorded value |
+| $Q(s_8, \text{Up}) = \mathbf{0.5}$ | Up = 0.50 | ✅ | Same as recorded value |
+| $Q(s_8, \text{Left}) = \mathbf{0.5}$ | Left = 0.50 | ✅ | Same as recorded value |
+| $Q(s_8, \text{Down}) = \mathbf{-0.5667} \;\left(-\frac{17}{30}\right)$| Down = -0.57 | ✅ | Same as recorded value |
+
+- S19 Cliff AI Answer cheks:
+  - Answer: "Once $s_6$ becomes a cliff ($r = -10$, terminal), choosing Down from $s_3$ becomes disastrous, while Left becomes the safe optimal route. Therefore, Left maximizes expected return by moving onto the safe detour toward $s_9$ while keeping the probability of falling off the cliff as low as possible."
+  - Verification: Yes ✅, the AI correctly predicted as can be seen when the same configurations towards convergence is run, $Q(s_3,\text{Down}) is negative.$
+
+(each checkable AI answer, ✅/❌ and why)
+
+Summary (3 bullets):
+- The agent calculates the value (V) of every state where $V(s) = \max_{a} \sum_{s'} P(s' \mid s, a) \left[ R + \gamma V(s') \right]$ also called the Bellman equation.
+- The $\text{Expected Value} = \sum_{s'} P(s' \mid s, a) \times \left[ R + \gamma V(s') \right]$
+- To find $Q(s_8, a)$ in the Grid World from the deck, use the Bellman action-value equation: $Q(s, a) = \sum_{s', r} P(s', r \mid s, a)\,\big[\,r + \gamma V(s')\,\big]$, $Q(s_8, \text{Right}) = \mathbf{9.0}$. The answers are: $Q(s_8, \text{Up}) = \mathbf{0.5}$, $Q(s_8, \text{Left}) = \mathbf{0.5}$, $Q(s_8, \text{Down}) = \mathbf{-0.5667} \;\left(-\frac{17}{30}\right)$
+
+Quiz question for Partner 2 (answer at the bottom of this file):
+
+What would $V(s_1)$ be if $Q(s_1,a)$ values are:
+- $Q(s_1, \text{Right}) = \mathbf{11.2}$
+- $Q(s_1, \text{Up}) = \mathbf{13.5}$
+- $Q(s_1, \text{Left}) = \mathbf{-0.5}$
+- $Q(s_1, \text{Down}) = \mathbf{-3.59}$
 ## Station D (Partner 2)
 Explore:
 
@@ -84,22 +151,34 @@ Quiz question for Partner 1 (answer at the bottom of this file): On slide 27, wh
 | D | The critic outputs a single number V(s), and the actor outputs a probability for each action | 24 | ✅ | LJ | ✅ PPO, DDPG, and SAC |
 
 ## Catch the AI
+
 | Your prompt	| What the AI said |	Why it’s wrong (slide + numbers) |
 |---|---|---|
 | In the same Grid World, how many sweeps until convergence happens whey γ = 0.9 and slip 10% ? | Because a $10\%$ slip probability creates loops where the agent can bounce back and forth between squares indefinitely (with rewards decaying by $\gamma = 0.9$ per step), exact mathematical convergence takes infinitely many sweeps ($k \to \infty$). | Slide #19 - "After 15 sweeps: largest change in V was 0.0001 → converged." |
 
 ## Exit ticket (each partner alone, no AI)
+Partner 1:
+
+- E1 - The four things in the agent-environment loop are: State, Action, Reward, and Trasition Probabilities. The only learning signal of the agent is the Reward.
+- E2 - With γ = 0.9, +10 three steps from now would be worth less than +8 right now since $10  \times 0.9^3 = 7.29 < 8$
+- E3 - Because going to the cliff would reward -10 to the agent which is not worth it.
+- E4 - Because the number of states is way too high, hence why a DQN algorithm replaces it.
+  
 Partner 2:
+
 - E1: State, Action, Reward, and Transition Probabilities. The agent's only learning signal is the reward.
 - E2: It would be less than +8 since $10  \times 0.9^3 = 7.29 < 8$
 - E3: Going to the cliff would reward -10 to the agent, so the agent avoided that path.
 - E4: Because there are way too many states. A DQN algorithm replaces it.
-  
+
 ## Quiz answers
+- Quiz question for Partner 1 (answer at the bottom of this file): On slide 13, what two models does a model-based agent have that a model-free agent does not?
+  - Transition model and reward model
+- Quiz question for Partner 1 (answer at the bottom of this file): On slide 27, which algorithms are classified as Actor-Critic?
+  - PPO, DDPG, and SACz
 - Quiz question for Partner 2 (answer at the bottom of this file): Explain the Markov Property that MDP assumes.
     - The Markov property says the next state depends only on the current state and action, not on the entire history of past states and actions. For example, chess is Markov because the current position of the pieces is all you need to choose your next move.
-- Quiz question for Partner 2 (answer at the bottom of this file):
-What would $V(s_1)$ be if $Q(s_1,a)$ values are:
+- Quiz question for Partner 2 (answer at the bottom of this file): What would $V(s_1)$ be if $Q(s_1,a)$ values are:
 - $Q(s_1, \text{Right}) = \mathbf{11.2}$
 - $Q(s_1, \text{Up}) = \mathbf{13.5}$
 - $Q(s_1, \text{Left}) = \mathbf{-0.5}$
