@@ -76,10 +76,17 @@ Summary (3 bullets):
 Quiz question for Partner 1 (answer at the bottom of this file): On slide 27, which algorithms are classified as Actor-Critic?
 
 ## Teach-backs
-For each station: the claim the listener checked, slide, ✅/❌, listener's initials; the quiz answer and whether it was right.
+| Station | Claim | Slide | ✅/❌ | Initials | Quiz Answer Right? |
+|---|---|---|---|---|---|
+| A | MDP assumes the Markov Property | 7 | ✅ | BF | ✅ The Markov property says the next state depends only on the current state and action, not on the entire history of past states and actions. For example, chess is Markov because the current position of the pieces is all you need to choose your next move. |
+| B | A model-free agent learns the policy or value function directly through trial and error from (s, a, r, s′)| 13 | ✅ | LJ | ✅ Transition model and reward model | 
+| C | The agent will choose the highest weight average of the immediate reward plus the future value | 17 | ✅ | BF | ✅ V(s₁) = 13.5. The value of a state is the Q-value of its best action, and Up has the highest Q (13.5).
+| D | The critic outputs a single number V(s), and the actor outputs a probability for each action | 24 | ✅ | LJ | ✅ PPO, DDPG, and SAC |
 
 ## Catch the AI
-Prompt: · What the AI said: · Why it's wrong (slide and numbers):
+| Your prompt	| What the AI said |	Why it’s wrong (slide + numbers) |
+|---|---|---|
+| In the same Grid World, how many sweeps until convergence happens whey γ = 0.9 and slip 10% ? | Because a $10\%$ slip probability creates loops where the agent can bounce back and forth between squares indefinitely (with rewards decaying by $\gamma = 0.9$ per step), exact mathematical convergence takes infinitely many sweeps ($k \to \infty$). | Slide #19 - "After 15 sweeps: largest change in V was 0.0001 → converged." |
 
 ## Exit ticket (each partner alone, no AI)
 Partner 2:
