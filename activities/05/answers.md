@@ -1,5 +1,5 @@
 # Ask, Verify, Teach: Deep RL
-- Pair number: 1
+- Pair number: 2
 - Partner 1: Leonard John T. Corpuz, Student ID: 2023-3411, AI Tool: Gemini
 - Partner 2: Bryle Jared R. Fantilanan, 2023-0044, Claude 
 
