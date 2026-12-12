@@ -42,8 +42,7 @@ poorly-lit tags, which is never used for training. <!--R:abstract-->[Results sen
 Foundation must match skin closely, and brands offer dozens of shades per product line, so buying online without
 testing often means a wrong shade. A selfie could shortlist candidates, but skin color in a photo depends heavily on
 lighting and camera processing: in our own early test, simply darkening one photo changed every recommended shade.
-A useful system must give the same answer for the same person under different lighting. [ADD local context if
-required, e.g. online beauty shopping in Iligan / the Philippines.]
+A useful system must give the same answer for the same person under different lighting.
 
 ### Objectives
 - Fine-tune a deep CNN that predicts skin color (CIE L\*a\*b\*) from a face photo and is robust to lighting and

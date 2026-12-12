@@ -3,8 +3,10 @@
 **Date:** 12/13/26
 **Repository:** https://github.com/brexer/foundation-shade-matcher
 
-## 📊 Current Status
-
+## 📊 Current Statu
+<!--R:status-->
+[filled by scripts/fill_results.py]
+<!--/R:status-->
 
 ## 1. Dataset Progress
 <!--R:counts-->[filled by scripts/fill_results.py]<!--/R:counts-->
