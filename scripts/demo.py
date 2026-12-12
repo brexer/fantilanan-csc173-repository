@@ -1,0 +1,61 @@
+"""Run the matcher on one face photo and save an overlay figure.
+
+usage: python scripts/demo.py path/to/face.jpg [--correct] [--method median|kmeans]
+"""
+import argparse
+import sys
+from pathlib import Path
+
+import cv2
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from shade_matcher.colors import MST_HEX, hex_to_rgb01  # noqa: E402
+from shade_matcher.match import analyze  # noqa: E402
+from shade_matcher.shades import load_catalog  # noqa: E402
+from shade_matcher.skin import FaceSkinExtractor, load_rgb01  # noqa: E402
+
+
+def swatch(rgb01, h=60, w=60):
+    return np.ones((h, w, 3)) * np.asarray(rgb01)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("image")
+    ap.add_argument("--correct", action="store_true", help="gray-world color correction")
+    ap.add_argument("--method", default="median", choices=["median", "kmeans"])
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+
+    catalog = load_catalog(ROOT / "data")
+    rgb = load_rgb01(a.image)
+    with FaceSkinExtractor(ROOT / "models/face_landmarker.task") as ext:
+        r = analyze(rgb, ext, catalog, color_correct=a.correct, method=a.method)
+    if r is None:
+        sys.exit("no face found")
+
+    L, A, B = r["skin_lab"]
+    print(f"skin Lab = ({L:.1f}, {A:.1f}, {B:.1f})   nearest MST = {r['mst']}")
+    print(r["top"][["brand", "product", "shade", "hex", "dE"]].to_string(index=False))
+
+    # overlay: skin mask tinted green, then skin swatch, MST swatch, top shades
+    vis = rgb.copy()
+    vis[r["mask"]] = 0.6 * vis[r["mask"]] + 0.4 * np.array([0, 1, 0])
+    from skimage.color import lab2rgb
+    skin_rgb = lab2rgb(r["skin_lab"].reshape(1, 1, 3)).reshape(3)
+    sw = [swatch(skin_rgb), swatch(hex_to_rgb01(MST_HEX[r["mst"] - 1]))]
+    sw += [swatch(hex_to_rgb01(h)) for h in r["top"]["hex"]]
+    strip = np.concatenate(sw, axis=1)
+    scale = vis.shape[1] / strip.shape[1]
+    strip = cv2.resize(strip, (vis.shape[1], max(1, int(strip.shape[0] * scale))),
+                       interpolation=cv2.INTER_NEAREST)
+    out = np.concatenate([vis, strip], axis=0)
+    out_path = a.out or str(Path(a.image).with_suffix("")) + "_match.png"
+    cv2.imwrite(out_path, cv2.cvtColor((out * 255).astype(np.uint8), cv2.COLOR_RGB2BGR))
+    print("saved", out_path)
+
+
+if __name__ == "__main__":
+    main()
