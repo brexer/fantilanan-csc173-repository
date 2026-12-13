@@ -179,7 +179,7 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 ## Conclusion
 <!--R:conclusion-->We fine-tuned MobileNetV3-Small on 3000 FFHQ faces with simulated lighting (20 epochs on cuda, best epoch 12) and evaluated it on MST-E against four baselines. <!--/R:conclusion-->Future directions: (1) test against colorimeter-measured skin color (e.g. the
 CHROMA-FIT dataset [14]); (2) model undertone, not just tone; (3) run on-device in a shopping app with a
-photo-quality check before matching.
+photo-quality check before matching. (4) add local Philippine brands to the catalog; (5) reduce mid-tone bias.
 
 ## Installation
 1. Clone repo: `git clone https://github.com/brexer/foundation-shade-matcher.git`
