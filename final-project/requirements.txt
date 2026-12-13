@@ -1,0 +1,10 @@
+mediapipe>=0.10.14
+opencv-python-headless
+numpy
+pandas
+scikit-image
+scikit-learn
+torch>=2.0
+torchvision
+datasets
+matplotlib

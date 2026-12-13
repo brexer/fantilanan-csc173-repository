@@ -1,0 +1,17 @@
+{
+ "n_faces": 3000,
+ "n_rows": 15000,
+ "n_shifts": 4,
+ "best_tabular": "gbr",
+ "device": "cuda",
+ "epochs": 20,
+ "best_epoch": 12,
+ "best_val_dE": 6.57612023081666,
+ "mste_label_rows": 1546,
+ "mste_video": 36,
+ "mste_masked": 153,
+ "mste_processed": 1333,
+ "mste_usable": 1266,
+ "mste_noface": 67,
+ "b2_level": 6
+}
