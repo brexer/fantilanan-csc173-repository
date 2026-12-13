@@ -143,8 +143,16 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 ![MST-E Results](images/mste_results.png)
 
 ### Demo
+**Video:** [Demo Video](https://youtu.be/BKh-zOcocWg)
+
 ![Detection Demo](images/demo_example.png)
-[Video: [Demo Video](https://youtu.be/BKh-zOcocWg)]
+
+*CNN output on a public-domain test photo (NASA, via scikit-image). Green: measured skin patches. Bottom strip, left to right: predicted skin color, nearest Monk Skin Tone swatch, top-5 foundation shades.*
+
+In the video, the same face is photographed under four lighting conditions (even, green-tinted, dim, warm yellow). The plain skin-pixel method gives very different shades for each photo, while the CNN gives nearly the same shades for the green-tinted and dim photos. Strong warm light still shifts the CNN's estimate somewhat.
+
+Run it yourself: `python scripts/demo.py my_face.jpg --cnn results/cnn_mobilenetv3.pt`
+
 
 ## Discussion
 - **Strengths:**<!--R:strengths-->
