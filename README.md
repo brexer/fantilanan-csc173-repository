@@ -144,7 +144,7 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 
 ### Demo
 ![Detection Demo](images/demo_example.png)
-[Video: [CSC173_YourLastName_Final.mp4](demo/CSC173_YourLastName_Final.mp4)]
+[Video: [Demo Video](https://youtu.be/BKh-zOcocWg)]
 
 ## Discussion
 - **Strengths:**<!--R:strengths-->
