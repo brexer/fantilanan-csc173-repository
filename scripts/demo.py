@@ -11,14 +11,30 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from shade_matcher.colors import MST_HEX, hex_to_rgb01  # noqa: E402
-from shade_matcher.match import analyze  # noqa: E402
+from shade_matcher.colors import MST_HEX, hex_to_rgb01, nearest_mst  # noqa: E402
+from shade_matcher.match import analyze, recommend  # noqa: E402
 from shade_matcher.shades import load_catalog  # noqa: E402
 from shade_matcher.skin import FaceSkinExtractor, load_rgb01  # noqa: E402
 
 
 def swatch(rgb01, h=60, w=60):
     return np.ones((h, w, 3)) * np.asarray(rgb01)
+
+
+def cnn_skin_lab(rgb01, ext, ckpt_path):
+    """Predict skin Lab with the trained CNN, using the same crop as in training."""
+    import torch
+    from shade_matcher.cnn import build_model, face_crop, predict
+    pts = ext.landmarks((rgb01 * 255).round().astype(np.uint8))
+    if pts is None:
+        return None
+    s = torch.load(ckpt_path, map_location="cpu", weights_only=False)
+    model = build_model(pretrained=False)
+    model.load_state_dict(s["state_dict"])
+    # crops were stored as uint8 during training, so round the same way here
+    crop = (face_crop(rgb01, pts) * 255).round().astype(np.uint8).astype(np.float32) / 255.0
+    y_mean, y_std = np.asarray(s["y_mean"]), np.asarray(s["y_std"])
+    return predict(model, [crop], y_mean, y_std, "cpu")[0]
 
 
 def main():
