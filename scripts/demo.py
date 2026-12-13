@@ -1,6 +1,11 @@
 """Run the matcher on one face photo and save an overlay figure.
 
 usage: python scripts/demo.py path/to/face.jpg [--correct] [--method median|kmeans]
+       python scripts/demo.py path/to/face.jpg --cnn results/cnn_mobilenetv3.pt
+
+With --cnn, the skin color comes from the trained MobileNetV3-Small (from
+notebooks/train_and_evaluate.ipynb) applied to the 128x128 face crop, instead of
+the median of the cheek/forehead pixels. Runs on CPU.
 """
 import argparse
 import sys
