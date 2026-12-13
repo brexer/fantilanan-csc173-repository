@@ -5,11 +5,18 @@
 
 ## 📊 Current Statu
 <!--R:status-->
-[filled by scripts/fill_results.py]
+| Milestone | Status | Notes |
+|-----------|--------|-------|
+| Dataset Preparation | ✅ Completed | 3000 FFHQ training faces; MST-E 1266 usable test photos |
+| Initial Training | ✅ Completed | MobileNetV3-Small, 20 epochs on cuda, best epoch 12 |
+| Baseline Evaluation | ✅ Completed | Raw, gray-world, Ridge, boosted trees, constant level |
+| Model Fine-tuning | ⏳ Not Started | Epochs, learning rate and augmentation strength |
 <!--/R:status-->
 
 ## 1. Dataset Progress
-<!--R:counts-->[filled by scripts/fill_results.py]<!--/R:counts-->
+<!--R:counts-->
+- **Total images:** 3000 FFHQ training faces x 5 versions each; MST-E test photos: 1266 usable of 1333 (dropped 36 video rows, 153 masked, 67 with no detected face).
+<!--/R:counts-->
 - **Train/Val/Test split:** FFHQ faces 80% / 20% train/validation, split by face; MST-E (19 people) is the test set,
   never used for training or tuning.
 - **Targets:** skin color in CIE L\*a\*b\* (regression); evaluated as 10 Monk Skin Tone levels.
@@ -29,7 +36,13 @@
 
 **Current Metrics (FFHQ validation, mean CIEDE2000 to the original skin color; lower is better):**
 <!--R:val-->
-[filled by scripts/fill_results.py]
+| Model | All validation images | Shifted images only |
+|-------|-------|-------|
+| B0 raw skin color | 8.45 | 10.56 |
+| B1 gray-world | 15.01 | 15.73 |
+| Ridge (color features) | 5.21 | 5.51 |
+| Gradient-boosted trees | 4.94 | 5.34 |
+| **MobileNetV3-Small (ours)** | 6.70 | 6.70 |
 <!--/R:val-->
 
 ## 3. Challenges Encountered & Solutions
