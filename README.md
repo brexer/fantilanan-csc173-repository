@@ -2,7 +2,7 @@
 **CSC173 Intelligent Systems Final Project**  
 *Mindanao State University - Iligan Institute of Technology*  
 **Student:** Bryle Jared Fantilanan, 2023-0044
-**Semester:** [e.g., AY 2026-2027 Sem 1]  
+**Semester:** 2026-2027 1st Semester  
 [![Python](https://img.shields.io/badge/Python-3.10+-blue)](https://python.org) [![PyTorch](https://img.shields.io/badge/PyTorch-2.0+-orange)](https://pytorch.org)
 
 ## Abstract
@@ -13,7 +13,7 @@ face photo with a model trained to ignore those changes, then shortlists the 5 c
 shade labels: 3,000 FFHQ faces are re-lit with random color casts, exposure, tone-curve and uneven-light shifts, and
 an ImageNet-pretrained MobileNetV3-Small is fine-tuned to recover the original photo's skin color in CIE L\*a\*b\*.
 We test on MST-E, about 1,500 photos of 19 consenting people with expert Monk Skin Tone labels and well-lit /
-poorly-lit tags, which is never used for training. <!--R:abstract-->[Results sentence filled automatically by scripts/fill_results.py after the Colab run.]<!--/R:abstract--> We also show that the shade catalog is concentrated around medium tones, with
+poorly-lit tags, which is never used for training. <!--R:abstract-->On MST-E (1266 usable photos of 19 people), the CNN places 32% of photos within one Monk level of the expert label, versus 33% for raw skin color (human raters: 87%). The color shift between a person's well-lit and poorly-lit photos is 17.6 CIEDE2000 units for the CNN and 27.6 for raw skin color, and on average 0.0 of the 5 recommended shades stay the same (raw: 0.0). The best within-one-level accuracy came from B1 gray-world and the smallest lighting shift from MobileNetV3-Small (ours).<!--/R:abstract--> We also show that the shade catalog is concentrated around medium tones, with
 19 shades nearest Monk level 9 and none nearest level 10.
 
 ## Table of Contents
@@ -74,7 +74,7 @@ domain (scikit-image sample).*
   a face is detected. Each face gives a target (skin color of the original photo) and random re-lit inputs.
 - **Validation:** 20% of FFHQ faces, split by face (no face appears in both); used for model and epoch selection.
 - **Test:** MST-E [4], evaluation only (license forbids training). Videos, masked faces and photos without a
-  detected face are dropped and counted. <!--R:testcount-->[X] usable photos of 19 people<!--/R:testcount-->. Color differences use CIEDE2000 [15].
+  detected face are dropped and counted. <!--R:testcount-->1266 usable photos of 19 people<!--/R:testcount-->. Color differences use CIEDE2000 [15].
 - **Shade catalog:** The Pudding / TidyTuesday `allShades.csv` [12]: 6,816 rows, 6,706 after dropping 33 swatches
   whose stored color is page background or not a skin color.
 - **Preprocessing:** MediaPipe Face Landmarker [13] (478 points); skin target = median L\*a\*b\* of forehead and
@@ -116,13 +116,27 @@ model, hist = train(model, train_ds, val_ds, y_mean, y_std, device, epochs=20)
 FFHQ validation (mean CIEDE2000 between predicted and original skin color; lower is better):
 
 <!--R:val-->
-[filled by scripts/fill_results.py]
+| Model | All validation images | Shifted images only |
+|-------|-------|-------|
+| B0 raw skin color | 8.45 | 10.56 |
+| B1 gray-world | 15.01 | 15.73 |
+| Ridge (color features) | 5.21 | 5.51 |
+| Gradient-boosted trees | 4.94 | 5.34 |
+| **MobileNetV3-Small (ours)** | 6.70 | 6.70 |
 <!--/R:val-->
 
 MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 
 <!--R:mste-->
-[filled by scripts/fill_results.py]
+| Model | MST exact | MST within 1 | MST MAE | Well vs poorly lit shift (dE) ↓ | Top-5 overlap ↑ |
+|-------|-------|-------|-------|-------|-------|
+| B0 raw skin color | 0.13 | 0.33 [0.20, 0.48] | 2.73 | 27.65 | 0.00 |
+| B1 gray-world | 0.13 | 0.36 [0.23, 0.50] | 2.69 | 27.40 | 0.01 |
+| Ridge (color features) | 0.14 | 0.34 [0.18, 0.51] | 2.64 | 20.82 | 0.00 |
+| Gradient-boosted trees | 0.14 | 0.35 [0.20, 0.52] | 2.57 | 21.43 | 0.00 |
+| B2 constant level | 0.11 | 0.26 [0.11, 0.47] | 2.58 | – | – |
+| **MobileNetV3-Small (ours)** | 0.13 | 0.32 [0.17, 0.48] | 2.59 | 17.63 | 0.00 |
+| Human crowd vs expert (reference) | 0.28 | 0.87 | – | – | – |
 <!--/R:mste-->
 
 ![Training Curve](images/training_curve.png)
@@ -133,7 +147,11 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 [Video: [CSC173_YourLastName_Final.mp4](demo/CSC173_YourLastName_Final.mp4)]
 
 ## Discussion
-- **Strengths:**<!--R:strengths--> [filled by scripts/fill_results.py]<!--/R:strengths-->
+- **Strengths:**<!--R:strengths-->
+- Lowest well-lit vs poorly-lit color shift: MobileNetV3-Small (ours) (17.63 dE).
+- Highest MST within-one accuracy: B1 gray-world (0.36).
+- On FFHQ validation, the CNN's error on shifted images was 6.70 dE vs 10.56 for raw skin color.
+<!--/R:strengths-->
 - **Limitations:**
   - No measured ground truth: there is no colorimeter reading of anyone's skin and no label that a shade looks right.
   - The training target is the original FFHQ photo's skin color, which has its own lighting.
@@ -141,7 +159,10 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
   - 19 test people (Monk 7 and 10 have one person each); MST labels are coarse and subjective (crowd raters match
     the expert exactly on only 27.8% of photos).
   - Catalog colors are website swatch colors, not foundation measured on skin. Undertone is not modeled.
-- **Insights:**<!--R:insights--> [filled by scripts/fill_results.py]<!--/R:insights-->
+- **Insights:**<!--R:insights-->
+- The three most important color features for the best tabular model (gbr) were `gw_skin_L`, `skin_L_p50`, `skin_b_p50`.
+- Simulated-lighting validation error (FFHQ) and real-lighting test results (MST-E) can disagree; compare the two tables above to see how much of the gain transfers from simulated to real lighting.
+<!--/R:insights-->
 
 ## Ethical Considerations
 - **Bias:** The catalog is concentrated around medium tones (3,388 shades nearest Monk 5, 19 nearest Monk 9,
@@ -155,12 +176,12 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
   shade list, never identity, and should not be used for any decision about a person.
 
 ## Conclusion
-<!--R:conclusion-->[filled by scripts/fill_results.py]<!--/R:conclusion-->Future directions: (1) test against colorimeter-measured skin color (e.g. the
+<!--R:conclusion-->We fine-tuned MobileNetV3-Small on 3000 FFHQ faces with simulated lighting (20 epochs on cuda, best epoch 12) and evaluated it on MST-E against four baselines. <!--/R:conclusion-->Future directions: (1) test against colorimeter-measured skin color (e.g. the
 CHROMA-FIT dataset [14]); (2) model undertone, not just tone; (3) run on-device in a shopping app with a
 photo-quality check before matching.
 
 ## Installation
-1. Clone repo: `git clone https://github.com/[yourusername]/[your-csc173-repository].git`
+1. Clone repo: `git clone https://github.com/brexer/foundation-shade-matcher.git`
 2. Install deps: `pip install -r requirements.txt`
 3. Download data and face model: `python scripts/download_data.py`
 4. Demo on your own photo: `python scripts/demo.py my_face.jpg`
