@@ -159,6 +159,7 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
   - 19 test people (Monk 7 and 10 have one person each); MST labels are coarse and subjective (crowd raters match
     the expert exactly on only 27.8% of photos).
   - Catalog colors are website swatch colors, not foundation measured on skin. Undertone is not modeled.
+  - The CNN tends to pull predictions toward mid skin tones, and strong colored light (e.g. yellow lamps) still shifts results.
 - **Insights:**<!--R:insights-->
 - The three most important color features for the best tabular model (gbr) were `gw_skin_L`, `skin_L_p50`, `skin_b_p50`.
 - Simulated-lighting validation error (FFHQ) and real-lighting test results (MST-E) can disagree; compare the two tables above to see how much of the gain transfers from simulated to real lighting.
