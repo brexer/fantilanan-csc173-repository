@@ -182,16 +182,22 @@ CHROMA-FIT dataset [14]); (2) model undertone, not just tone; (3) run on-device 
 photo-quality check before matching. (4) add local Philippine brands to the catalog; (5) reduce mid-tone bias.
 
 ## Installation
-1. Clone repo: `git clone https://github.com/brexer/foundation-shade-matcher.git`
+1. Clone repo: `git clone https://github.com/brexer/fantilanan-csc173-repository.git`, then `cd fantilanan-csc173-repository/final-project`
 2. Install deps: `pip install -r requirements.txt`
 3. Download data and face model: `python scripts/download_data.py`
-4. Demo on your own photo: `python scripts/demo.py my_face.jpg`
-5. Train and evaluate: open `notebooks/train_and_evaluate.ipynb` in Google Colab (T4 GPU) with `mst-e_data.zip`
+4. Demo on your own photo (plain skin-pixel method): `python scripts/demo.py my_face.jpg`
+5. Demo with the trained CNN: place `cnn_mobilenetv3.pt` (saved by the notebook in step 6) in `results/`, then run
+   `python scripts/demo.py my_face.jpg --cnn results/cnn_mobilenetv3.pt`
+   The output image is saved next to the photo as `my_face_match.png` (use `--out` to choose another path).
+   Use a clear, front-facing, head-and-shoulders photo; full-body shots may give "no face found".
+6. Train and evaluate: open `notebooks/train_and_evaluate.ipynb` in Google Colab (T4 GPU) with `mst-e_data.zip`
    in a Drive folder `shade-matcher/`, then Run all. Results and the trained model are saved to
    `shade-matcher/results/` in Drive. Copy `dataset_sample.png`, `training_curve.png` and `mste_results.png` into
-   `images/`.
+   `images/`, and the CSV files and `run_info.json` into `results/`.
+7. Fill results into README and progress report: `python scripts/fill_results.py results`
+   (on Windows use `python -X utf8 scripts/fill_results.py results`)
 
-On a headless Linux server MediaPipe also needs `libegl1`.
+On a headless Linux server MediaPipe also needs `libegl1`. Model checkpoints (`*.pt`) are not committed to the repo.
 
 **requirements.txt:**
 mediapipe, opencv-python-headless, numpy, pandas, scikit-image, scikit-learn, torch>=2.0, torchvision, datasets, matplotlib
