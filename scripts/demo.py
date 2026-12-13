@@ -43,15 +43,25 @@ def main():
     ap.add_argument("--correct", action="store_true", help="gray-world color correction")
     ap.add_argument("--method", default="median", choices=["median", "kmeans"])
     ap.add_argument("--out", default=None)
+    ap.add_argument("--cnn", default=None, metavar="PATH",
+                    help="use the trained CNN checkpoint (cnn_mobilenetv3.pt) to predict skin color")
     a = ap.parse_args()
 
     catalog = load_catalog(ROOT / "data")
     rgb = load_rgb01(a.image)
     with FaceSkinExtractor(ROOT / "models/face_landmarker.task") as ext:
         r = analyze(rgb, ext, catalog, color_correct=a.correct, method=a.method)
+        if r is not None and a.cnn:
+            lab = cnn_skin_lab(rgb, ext, a.cnn)
+            if lab is None:
+                r = None
+            else:
+                r["skin_lab"], r["mst"] = lab, nearest_mst(lab)[0]
+                r["top"] = recommend(lab, catalog, k=5)
     if r is None:
         sys.exit("no face found")
 
+    print("skin color from:", "CNN (" + a.cnn + ")" if a.cnn else f"pixels ({a.method})")
     L, A, B = r["skin_lab"]
     print(f"skin Lab = ({L:.1f}, {A:.1f}, {B:.1f})   nearest MST = {r['mst']}")
     print(r["top"][["brand", "product", "shade", "hex", "dE"]].to_string(index=False))
