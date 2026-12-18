@@ -143,6 +143,8 @@ MST-E test (averaged over 19 people, 95% bootstrap CI in the notebook output):
 ![MST-E Results](images/mste_results.png)
 
 ### Demo
+**Presentation with Demo:** [Recorded Presentation](https://youtu.be/uz-PsxwtUsk)
+
 **Video:** [Demo Video](https://youtu.be/BKh-zOcocWg)
 
 ![Detection Demo](images/demo_example.png)
